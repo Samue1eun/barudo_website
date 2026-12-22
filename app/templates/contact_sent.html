@@ -1,0 +1,10 @@
+{# Full-page fallback after a successful post when JavaScript is off. #}
+{% extends "base.html" %}
+{% from "macros.html" import page_heading %}
+
+{% block title %}Contact · {% endblock %}
+
+{% block content %}
+{{ page_heading("contact", "Message sent") }}
+{% include "partials/contact_success.html" %}
+{% endblock %}

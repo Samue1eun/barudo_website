@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* Scan Jinja templates for class names. */
+@source "../app/templates";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* htmx loading states (htmx's own indicator CSS is turned off in the layout). */
+.htmx-indicator {
+  display: none;
+}
+.htmx-request .htmx-indicator,
+.htmx-request.htmx-indicator {
+  display: inline;
+}
+.htmx-request .htmx-indicator-hide {
+  display: none;
+}

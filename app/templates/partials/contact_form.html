@@ -1,0 +1,48 @@
+{#
+  htmx posts this form and swaps the response in place of it (outerHTML):
+  either this same form with error messages, or the success box.
+  Without JavaScript it's a normal form post.
+#}
+{% macro input_class(has_error) -%}
+mt-1.5 block w-full rounded-md border bg-zinc-900 px-3 py-2 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2
+{{- ' border-red-500/70 focus:ring-red-500/40' if has_error else ' border-zinc-700 focus:border-lime-400 focus:ring-lime-400/30' }}
+{%- endmacro %}
+
+{% macro field_error(name) %}
+{% if form.errors.get(name) %}<p class="mt-1.5 text-sm text-red-400">{{ form.errors[name] }}</p>{% endif %}
+{% endmacro %}
+
+{% macro text_field(name, label, type, value, autocomplete) %}
+<div>
+  <label for="{{ name }}" class="block text-sm font-medium text-zinc-300">{{ label }}</label>
+  <input id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ value }}" required maxlength="200"
+         autocomplete="{{ autocomplete }}" class="{{ input_class(name in form.errors) }}">
+  {{ field_error(name) }}
+</div>
+{% endmacro %}
+
+<form id="contact-form" method="post" action="/contact"
+      hx-post="/contact" hx-target="this" hx-swap="outerHTML" hx-disabled-elt="find button"
+      class="space-y-5" novalidate>
+  {{ text_field("name", "Name", "text", form.name, "name") }}
+  {{ text_field("email", "Email", "email", form.email, "email") }}
+
+  <div>
+    <label for="message" class="block text-sm font-medium text-zinc-300">Message</label>
+    <textarea id="message" name="message" rows="6" required maxlength="5000"
+              class="{{ input_class('message' in form.errors) }}">{{ form.message }}</textarea>
+    {{ field_error("message") }}
+  </div>
+
+  {# Honeypot: hidden from people, bots tend to fill it in. #}
+  <div class="hidden" aria-hidden="true">
+    <label for="website">Leave this empty</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+  </div>
+
+  <button type="submit"
+          class="inline-flex items-center gap-2 rounded-md bg-lime-400 px-5 py-2.5 font-medium text-zinc-950 hover:bg-lime-300 disabled:opacity-60">
+    <span class="htmx-indicator-hide">Send message</span>
+    <span class="htmx-indicator">Sending…</span>
+  </button>
+</form>

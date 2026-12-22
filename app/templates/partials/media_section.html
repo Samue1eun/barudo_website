@@ -1,0 +1,47 @@
+{#
+  Tabs + grid. Clicking a tab makes htmx GET /media?type=..., and the server
+  returns just this partial, which replaces the old one. hx-push-url updates the
+  address bar so reloads and the back button work.
+#}
+{% macro tab(kind, label) %}
+{% set href = "/media?type=" ~ kind if kind else "/media" %}
+<a href="{{ href }}"
+   hx-get="{{ href }}" hx-target="#media-section" hx-swap="outerHTML" hx-push-url="true"
+   role="tab" aria-selected="{{ 'true' if kind == active else 'false' }}"
+   class="rounded-full px-3.5 py-1.5 text-sm transition-colors {{ 'bg-lime-400 font-medium text-zinc-950' if kind == active else 'border border-zinc-700 text-zinc-400 hover:text-zinc-50' }}">{{ label }}</a>
+{% endmacro %}
+
+<div id="media-section">
+  <div class="mb-8 flex flex-wrap gap-2" role="tablist">
+    {{ tab(None, "All") }}
+    {% for k in kinds %}{{ tab(k, k.label) }}{% endfor %}
+  </div>
+
+  {% if not items %}
+  <p class="text-zinc-500">Nothing here yet.</p>
+  {% else %}
+  <div class="grid gap-6 sm:grid-cols-2">
+    {% for m in items %}
+    <article class="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/50">
+      {% if m.youtube_id %}
+      <div class="aspect-video">
+        <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/{{ m.youtube_id }}" title="{{ m.title }}"
+                loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      {% elif m.image %}
+      <img src="{{ m.image }}" alt="{{ m.title }}" loading="lazy" class="aspect-[4/3] w-full object-cover">
+      {% endif %}
+      <div class="p-5">
+        <div class="flex items-center justify-between gap-2 font-mono text-xs uppercase tracking-wider text-zinc-500">
+          <span>{{ m.kind }}</span><span>{{ m.date }}</span>
+        </div>
+        <h2 class="mt-2 font-semibold text-zinc-50">
+          {% if m.url %}<a href="{{ m.url }}" target="_blank" rel="noopener" class="hover:text-lime-400">{{ m.title }} ↗</a>{% else %}{{ m.title }}{% endif %}
+        </h2>
+        {% if m.caption %}<p class="mt-1 text-sm text-zinc-400">{{ m.caption }}</p>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

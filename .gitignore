@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# build output / tools
+bin/
+app/static/css/styles.css
+
+# local
+.env
+.DS_Store

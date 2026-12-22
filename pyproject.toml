@@ -1,0 +1,21 @@
+[project]
+name = "barudo"
+version = "0.1.0"
+description = "Personal site for barudo.io (FastAPI + Jinja2 + htmx + Tailwind)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.167",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.34", # lets FastAPI read form posts
+    "uvicorn[standard]>=0.56",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18", # used by FastAPI's TestClient
+    "pytest>=9.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

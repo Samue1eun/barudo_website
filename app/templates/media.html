@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_heading %}
+
+{% block title %}Media · {% endblock %}
+
+{% block content %}
+{{ page_heading("media", "Videos, photos and writing", "Things I've made or shown up in.") }}
+{% include "partials/media_section.html" %}
+{% endblock %}

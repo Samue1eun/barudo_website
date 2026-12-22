@@ -1,0 +1,7 @@
+.venv
+bin
+.git
+__pycache__
+.pytest_cache
+app/static/css/styles.css
+.env

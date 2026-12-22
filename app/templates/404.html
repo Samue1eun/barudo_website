@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_heading %}
+
+{% block title %}Not found · {% endblock %}
+
+{% block content %}
+{{ page_heading("404", "Page not found", "That page doesn't exist, or it moved.") }}
+<a href="/" class="font-medium text-lime-400 hover:text-lime-300">← Back home</a>
+{% endblock %}
